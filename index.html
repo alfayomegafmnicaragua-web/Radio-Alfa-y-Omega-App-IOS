@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radio Alfa y Omega Nicaragua</title>
+<meta name="theme-color" content="#081426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alfa y Omega">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#081426;color:#fff;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px)}
+h1{font:700 30px/1.15 Georgia,serif;margin:8px 0}h2{font:700 24px Georgia,serif}h3{margin:0;color:#f5c45c;font-size:18px}
+.oro{color:#f5c45c;font-weight:700}.logo{width:min(72%,300px);height:auto}
+.btn{display:block;width:100%;margin:12px 0;padding:17px;border:0;border-radius:14px;font:700 18px system-ui,sans-serif;color:#fff;background:#173e70;text-decoration:none;cursor:pointer}
+.azul{background:#1769e0}.dorado{background:#f5c45c;color:#081426}
+.atras{background:none;border:0;color:#f5c45c;font:700 17px system-ui;padding:10px 0;display:block}
+#play{width:132px;height:132px;border-radius:50%;border:5px solid #f5c45c;background:#1769e0;color:#fff;font:700 18px system-ui;margin:14px}
+.vivo{display:inline-block;background:#d71920;padding:4px 14px;border-radius:20px;font-weight:700}
+article{text-align:left;border-bottom:1px solid #29415d;padding:16px 0}article p{margin:4px 0}.h{color:#c5d3e8}
+#marco{position:relative;width:100%;height:70vh;background:#000}#marco iframe{width:100%;height:100%;border:0}
+#marco.full{position:fixed;inset:0;height:100%;z-index:9;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#salir{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 10px);width:auto;padding:10px 16px}
+dialog{background:#12243b;color:#fff;border:2px solid #f5c45c;border-radius:18px;max-width:420px;text-align:left}li{margin:12px 0}
+</style></head><body><main>
+<section id=inicio><img class=logo src=logo.png alt="Logo de Radio Alfa y Omega Nicaragua">
+<h1>Radio Alfa y Omega Nicaragua</h1><p class=oro>100.5 FM<br>Somos la radio que edifica su vida</p>
+<a class="btn azul" href="#radio">Escuchar en vivo</a><a class="btn azul" href="#tv">Radio Alfa y Omega TV</a>
+<a class=btn href="#programacion">Programación</a><a class=btn href="#redes">Redes sociales</a>
+<button class="btn dorado" id=instalar>Instalar en iPhone</button></section>
+<section id=radio hidden><button class=atras onclick="location.hash=''">‹ Inicio</button><img class=logo src=logo.png alt="">
+<h2>Radio Alfa y Omega Nicaragua<br><span class=oro>100.5 FM</span></h2>
+<span class=vivo id=vivo hidden>EN VIVO</span><div><button id=play>Reproducir</button></div>
+<p id=estado role=status>Toque Reproducir para escuchar.</p><audio id=audio preload=none></audio></section>
+<section id=tv hidden><button class=atras onclick="location.hash=''">‹ Inicio</button><h2>Radio Alfa y Omega TV</h2>
+<p id=sintv hidden>La transmisión no está disponible sin internet. Conéctese y vuelva a entrar.</p>
+<div id=marco><iframe id=tvframe title="Televisión en vivo" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn dorado" id=salir hidden>Cerrar</button></div>
+<button class="btn azul" id=full>Pantalla completa</button><a class=btn id=abrirtv target=_blank rel=noopener>¿No se ve? Abrir la TV</a></section>
+<section id=programacion hidden><button class=atras onclick="location.hash=''">‹ Inicio</button><h2>Programación</h2><article><h3>Cristo es mi ayudador</h3><p>Hno. Pedro Flores y Hna. Marisol Flores</p><p class=h>Lunes, miércoles y viernes<br>10:30 a.m.</p></article><article><h3>Meditación y oración</h3><p>Programa de Radio Alfa y Omega Nicaragua</p><p class=h>Lunes, miércoles y viernes<br>4:00 p.m.</p></article><article><h3>Unidos en el Espíritu Santo</h3><p>Pastor Nelson Suárez y Hna. Yacarelli de Suárez</p><p class=h>Miércoles<br>3:00 p.m.</p></article><article><h3>Cristo en Nosotros</h3><p>Conducido por el Hno. Félix Estrada</p><p class=h>Miércoles<br>7:00 p.m.</p></article><article><h3>Ministerio Evangelístico Da Voces</h3><p>Hno. Carmelo Estrada y Karen Ramírez</p><p class=h>Miércoles 8:30 p.m.<br>Reprise: sábados 9:00 a.m.</p></article><article><h3>Si Puedes Creer</h3><p>Dirige: Cadena de oración Príncipe y Guerrero de Dios</p><p class=h>Todos los jueves<br>12:00 del mediodía</p></article><article><h3>Ministerio Internacional Voz de Dios</h3><p>Enlace con la Iglesia Voz de Dios</p><p class=h>Viernes 7:30 p.m.<br>Domingos 1:00 p.m.</p></article></section>
+<section id=redes hidden><button class=atras onclick="location.hash=''">‹ Inicio</button><h2>Síganos en redes sociales</h2><a class=btn style="background:#1877f2" href="https://www.facebook.com/profile.php?id=100083520394856" target="_blank" rel="noopener">Facebook</a><a class=btn style="background:#c4001a" href="https://www.youtube.com/@radioalfayomeganicaragua" target="_blank" rel="noopener">YouTube</a><a class=btn style="background:#000" href="https://www.tiktok.com/@radioalfa_omega100.5fm" target="_blank" rel="noopener">TikTok</a><a class=btn style="background:#12753f" href="https://wa.me/50585221755" target="_blank" rel="noopener">WhatsApp</a><a class=btn style="background:#2864aa" href="https://www.alfayomeganicaragua.com" target="_blank" rel="noopener">Página web</a></section>
+<dialog id=guia><h3>Instalar en su iPhone</h3><ol>
+<li>Abra esta página en <b>Safari</b> (no dentro de Facebook ni WhatsApp).</li>
+<li>Toque <b>Compartir</b> en Safari. Si no lo ve, toque primero los tres puntos.</li>
+<li>Toque <b>Agregar a pantalla de inicio</b> (baje en la lista).</li>
+<li>Toque <b>Agregar</b>.</li></ol><form method=dialog><button class="btn dorado">Entendido</button></form></dialog>
+</main><script src=config.js></script><script>
+const $=id=>document.getElementById(id),audio=$('audio');
+let quiero=false,espera=null,intentos=0;
+const estado=t=>$('estado').textContent=t;
+function pintar(on){$('vivo').hidden=!on;$('play').textContent=quiero?'Pausar':'Reproducir'}
+function conectar(){clearTimeout(espera);espera=null;if(!quiero)return;estado('Conectando…');
+  audio.src=CONFIG.audio;audio.play().catch(e=>{if(e.name==='NotAllowedError'){detener();estado('Toque Reproducir para escuchar.')}else if(e.name!=='AbortError')reintentar()});
+  clearTimeout(limite);limite=setTimeout(reintentar,15000)}
+let limite;
+function reintentar(){if(!quiero||espera)return;clearTimeout(limite);pintar(false);
+  const s=Math.min(30,3*++intentos);estado('Sin conexión con la radio. Revise su internet. Reintentando en '+s+' s…');espera=setTimeout(conectar,s*1000)}
+function detener(){quiero=false;clearTimeout(espera);clearTimeout(limite);espera=null;intentos=0;audio.pause();audio.removeAttribute('src');audio.load();pintar(false);estado('En pausa')}
+$('play').onclick=()=>{if(quiero)detener();else{quiero=true;pintar(false);conectar()}};
+audio.onplaying=()=>{clearTimeout(limite);clearTimeout(espera);espera=null;intentos=0;pintar(true);estado('Está escuchando la radio');
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Radio Alfa y Omega Nicaragua',artist:'100.5 FM',artwork:[{src:'icono-512.png',sizes:'512x512',type:'image/png'}]})};
+audio.onerror=audio.onended=()=>{if(audio.getAttribute('src'))reintentar()};
+audio.onwaiting=()=>{if(quiero){estado('Cargando…');clearTimeout(limite);limite=setTimeout(reintentar,15000)}};
+audio.onpause=()=>{if(quiero&&!espera&&audio.getAttribute('src')&&!audio.ended&&!audio.error)detener()};
+window.addEventListener('online',()=>{if(quiero&&espera){intentos=0;conectar()}});
+function ver(){const v=location.hash.slice(1)||'inicio';
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==v);
+  const f=$('tvframe');if(v==='tv'){detener();tv()}else{f.removeAttribute('src');$('marco').classList.remove('full');$('salir').hidden=true}scrollTo(0,0)}
+function tv(){const on=navigator.onLine;$('sintv').hidden=on;if(on)$('tvframe').src=CONFIG.tv}
+window.addEventListener('hashchange',ver);
+$('full').onclick=()=>{$('marco').classList.add('full');$('salir').hidden=false};
+$('salir').onclick=()=>{$('marco').classList.remove('full');$('salir').hidden=true};
+$('abrirtv').href=CONFIG.tv;
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)$('instalar').hidden=true;
+$('instalar').onclick=()=>$('guia').showModal();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+ver();
+</script></body></html>
