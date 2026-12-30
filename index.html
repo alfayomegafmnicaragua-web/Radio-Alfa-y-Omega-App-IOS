@@ -5,49 +5,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radio Alfa y Omega Nicaragua</title>
-
 <meta name="theme-color" content="#081426">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Alfa y Omega">
-<meta name="description" content="Radio Alfa y Omega Nicaragua 100.5 FM. Escucha nuestra radio en vivo.">
-
+<meta name="description" content="Radio Alfa y Omega Nicaragua 100.5 FM. Escucha en vivo.">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
 body{
 margin:0;
 background:#081426;
-color:#fff;
-font:17px/1.45 -apple-system,system-ui,sans-serif;
-text-align:center
+color:white;
+font:17px/1.45 system-ui,sans-serif;
+text-align:center;
 }
 main{
 max-width:640px;
 margin:auto;
-padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 30px)
+padding:calc(env(safe-area-inset-top) + 12px) 16px 30px;
 }
-h1{font:700 30px/1.15 Georgia,serif;margin:8px 0}
+h1{font:700 28px/1.2 Georgia,serif;margin:10px 0}
 h2{font:700 24px Georgia,serif}
-h3{margin:0;color:#f5c45c;font-size:18px}
-.oro{color:#f5c45c;font-weight:700}
-.logo{width:min(72%,300px);height:auto}
+h3{color:#f5c45c;margin:8px 0}
+.logo{width:min(75%,300px);height:auto}
+.oro{color:#f5c45c;font-weight:bold}
 .btn{
 display:block;
 width:100%;
-margin:12px 0;
-padding:17px;
+margin:10px 0;
+padding:16px;
 border:0;
 border-radius:14px;
 font:700 18px system-ui,sans-serif;
-color:#fff;
+color:white;
 background:#173e70;
 text-decoration:none;
-cursor:pointer
+cursor:pointer;
 }
 .azul{background:#1769e0}
 .dorado{background:#f5c45c;color:#081426}
@@ -57,210 +54,121 @@ border:0;
 color:#f5c45c;
 font:700 17px system-ui;
 padding:10px 0;
-display:block
+cursor:pointer;
 }
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:10px;
+margin-bottom:16px;
+background:#102b4a;
+border-radius:14px;
+}
+.topbrand{
+font-size:12px;
+font-weight:bold;
+text-align:left;
+}
+.sharebtn{
+display:flex;
+align-items:center;
+gap:6px;
+border:0;
+border-radius:10px;
+padding:10px;
+background:#1769e0;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+.sharebtn svg{width:20px;height:20px}
+#zona-instalacion{margin:14px 0}
+#instalar{margin-bottom:6px}
+
+/* TUTORIAL COMPACTO */
+.tutorial{
+background:#10243d;
+border:1px solid #294765;
+border-radius:12px;
+text-align:left;
+margin:6px 0 12px;
+}
+.tutorial summary{
+padding:13px;
+color:#f5c45c;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+.tutorial-contenido{padding:0 14px 14px}
+.paso{
+background:#172f4b;
+border-radius:12px;
+padding:12px;
+margin:10px 0;
+}
+.paso p{font-size:15px;margin:5px 0}
+.mock{
+background:#f3f5f9;
+color:#172338;
+border-radius:10px;
+padding:12px;
+margin-top:8px;
+text-align:center;
+font-size:14px;
+}
+.mock svg{width:30px;height:30px;vertical-align:middle}
+.nota{font-size:13px;color:#c5d3e8}
 #play{
 width:132px;
 height:132px;
 border-radius:50%;
 border:5px solid #f5c45c;
 background:#1769e0;
-color:#fff;
+color:white;
 font:700 18px system-ui;
-margin:14px
+margin:14px;
+cursor:pointer;
 }
 .vivo{
 display:inline-block;
 background:#d71920;
 padding:4px 14px;
 border-radius:20px;
-font-weight:700
+font-weight:bold;
 }
 article{
 text-align:left;
 border-bottom:1px solid #29415d;
-padding:16px 0
+padding:16px 0;
 }
 article p{margin:4px 0}
 .h{color:#c5d3e8}
-
 #marco{
 position:relative;
 width:100%;
 height:70vh;
-background:#000
+background:black;
 }
-#marco iframe{
-width:100%;
-height:100%;
-border:0
-}
+#marco iframe{width:100%;height:100%;border:0}
 #marco.full{
 position:fixed;
 inset:0;
 height:100%;
 z-index:9;
-padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
 }
 #salir{
 position:absolute;
 right:10px;
 top:calc(env(safe-area-inset-top) + 10px);
 width:auto;
-padding:10px 16px
-}
-
-/* BARRA SUPERIOR */
-.topbar{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:10px;
-margin-bottom:18px;
-padding:10px 13px;
-background:#102b4a;
-border:1px solid #294765;
-border-radius:14px
-}
-.topbrand{
-display:flex;
-align-items:center;
-gap:8px;
-font-size:13px;
-font-weight:700;
-text-align:left
-}
-.sharebtn{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:8px;
-border:0;
-border-radius:10px;
-padding:11px 15px;
-background:#1769e0;
-color:white;
-font-size:14px;
-font-weight:700;
-cursor:pointer
-}
-.sharebtn svg{width:19px;height:19px}
-
-/* INSTALACIÓN */
-#zona-instalacion{
-margin:20px 0;
-}
-#instalar{
-box-shadow:0 4px 15px rgba(245,196,92,.2);
-}
-
-/* TUTORIAL IPHONE */
-.tutorial{
-margin-top:15px;
-padding:20px 14px;
-background:#10243d;
-border:1px solid #294765;
-border-radius:18px;
-text-align:left
-}
-.tutorial h2{
-text-align:center;
-color:#f5c45c;
-font-size:22px;
-margin:5px 0 10px
-}
-.tutorial-intro{
-text-align:center;
-color:#d0dced;
-font-size:15px
-}
-.paso{
-margin:16px 0;
-padding:16px 12px;
-background:#172f4b;
-border-radius:14px
-}
-.numero{
-width:32px;
-height:32px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:50%;
-background:#f5c45c;
-color:#081426;
-font-weight:900;
-margin-bottom:10px
-}
-.paso h3{margin-bottom:8px}
-.paso p{
-font-size:15px;
-color:#d5dfed;
-margin:5px 0
-}
-.mock{
-margin:14px auto 0;
-max-width:290px;
-background:#f3f5f9;
-border-radius:14px;
-padding:12px;
-color:#172338;
-font-family:-apple-system,system-ui,sans-serif;
-font-size:13px;
-text-align:left
-}
-.mock-title{
-font-weight:700;
-text-align:center;
-padding:5px;
-border-bottom:1px solid #d8dce4;
-margin-bottom:10px
-}
-.mock-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-padding:10px 7px;
-border-bottom:1px solid #dce1e9
-}
-.mock-icon{
-font-size:23px;
-width:30px;
-text-align:center
-}
-.mock-share{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:20px;
-padding:12px;
-font-size:25px
-}
-.mock-blue{color:#1476e8;font-weight:800}
-.mock-button{
-background:#e4edfa;
-border-radius:8px;
-padding:10px;
-text-align:center;
-font-weight:700;
-color:#1769e0;
-margin-top:8px
-}
-.nota{
-padding:12px;
-border-left:3px solid #f5c45c;
-background:#1c3856;
-border-radius:6px;
-font-size:14px;
-color:#e3eaf4
 }
 .pie{
 margin-top:25px;
-padding:15px;
 color:#91a7c2;
 font-size:13px;
-text-align:center
 }
 </style>
 </head>
@@ -268,15 +176,10 @@ text-align:center
 <body>
 <main>
 
-<!-- BARRA SUPERIOR -->
 <div class="topbar">
-<div class="topbrand">
-<span style="font-size:23px">📻</span>
-<span>RADIO ALFA Y OMEGA<br>NICARAGUA</span>
-</div>
-
+<div class="topbrand">📻 RADIO ALFA Y OMEGA<br>NICARAGUA</div>
 <button class="sharebtn" id="compartir" type="button">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 <circle cx="18" cy="5" r="3"/>
 <circle cx="6" cy="12" r="3"/>
 <circle cx="18" cy="19" r="3"/>
@@ -286,231 +189,127 @@ COMPARTIR
 </button>
 </div>
 
-<!-- PANTALLA DE INICIO -->
+<!-- INICIO -->
 <section id="inicio">
 
-<img class="logo" src="logo.png" alt="Logo de Radio Alfa y Omega Nicaragua">
+<img class="logo" src="logo.png" alt="Radio Alfa y Omega Nicaragua">
 
 <h1>Radio Alfa y Omega Nicaragua</h1>
+<p class="oro">100.5 FM<br>Somos la radio que edifica su vida</p>
 
-<p class="oro">
-100.5 FM<br>
-Somos la radio que edifica su vida
-</p>
-
-<!-- PRIMERO: INSTALACIÓN -->
+<!-- ESTA ZONA DESAPARECE AL ABRIR LA APP INSTALADA -->
 <div id="zona-instalacion">
 
 <button class="btn dorado" id="instalar" type="button">
 📲 INSTALAR APLICACIÓN
 </button>
 
-<!-- TUTORIAL IPHONE -->
-<div class="tutorial" id="tutorial-ios">
+<!-- TUTORIAL CERRADO POR DEFECTO -->
+<details class="tutorial" id="tutorial-ios">
+<summary>¿Cómo instalar nuestra aplicación en iPhone?</summary>
 
-<h2>¿Cómo instalar nuestra aplicación en iPhone?</h2>
-
-<p class="tutorial-intro">
-Instala Radio Alfa y Omega Nicaragua en tu iPhone y ten nuestra emisora siempre a tu alcance.
-</p>
+<div class="tutorial-contenido">
 
 <div class="paso">
-<div class="numero">1</div>
-<h3>Abre Safari</h3>
-<p>Abre el enlace de nuestra aplicación utilizando el navegador Safari de tu iPhone.</p>
-
-<div class="mock">
-<div class="mock-title">Safari</div>
-<div style="background:white;border:1px solid #d4dbe6;border-radius:8px;padding:12px;text-align:center;color:#1769e0">
-🔒 Radio Alfa y Omega Nicaragua
-</div>
-</div>
+<h3>1. Abre Safari</h3>
+<p>Abre el enlace de nuestra aplicación en Safari.</p>
+<div class="mock">🌐 Safari</div>
 </div>
 
 <div class="paso">
-<div class="numero">2</div>
-<h3>Presiona Compartir</h3>
-<p>En Safari, toca el botón de compartir. Es el icono de un cuadrado con una flecha hacia arriba.</p>
-
+<h3>2. Pulsa Compartir</h3>
+<p>Toca el icono del cuadrado con la flecha hacia arriba.</p>
 <div class="mock">
-<div class="mock-title">Barra de Safari</div>
-<div class="mock-share">
-<span>‹</span>
-<span>›</span>
-<span class="mock-blue">
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1476e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 15V2M7 7l5-5 5 5"/>
-<path d="M5 11v10h14V11"/>
+<svg viewBox="0 0 24 24" fill="none" stroke="#1769e0" stroke-width="2">
+<path d="M12 16V2M7 7l5-5 5 5M5 11v10h14V11"/>
 </svg>
-</span>
-<span>▢</span>
-</div>
-<div class="mock-blue" style="text-align:center">
-↑ Presiona este botón
-</div>
+<br>Compartir
 </div>
 </div>
 
 <div class="paso">
-<div class="numero">3</div>
-<h3>Añadir a pantalla de inicio</h3>
-<p>Desliza hacia abajo en el menú de compartir y selecciona «Añadir a pantalla de inicio».</p>
+<h3>3. Añadir a pantalla de inicio</h3>
+<p>Busca esta opción en el menú de compartir.</p>
+<div class="mock">⊞ Añadir a pantalla de inicio</div>
+</div>
 
+<div class="paso">
+<h3>4. Confirma</h3>
+<p>Presiona Añadir en la esquina superior derecha.</p>
 <div class="mock">
-<div class="mock-title">Compartir</div>
-
-<div class="mock-row">
-<span class="mock-icon">✉️</span>
-<span>Mensajes</span>
-<span>›</span>
-</div>
-
-<div class="mock-row">
-<span class="mock-icon">📋</span>
-<span>Copiar</span>
-<span>›</span>
-</div>
-
-<div class="mock-row" style="background:#e1edff;border-radius:8px">
-<span class="mock-icon">⊞</span>
-<strong>Añadir a pantalla de inicio</strong>
-<span class="mock-blue">✓</span>
-</div>
+<img src="icono-180.png" alt="" width="50" height="50">
+<br>Radio Alfa y Omega
+<br><strong style="color:#1769e0">Añadir</strong>
 </div>
 </div>
 
 <div class="paso">
-<div class="numero">4</div>
-<h3>Confirma la instalación</h3>
-<p>Presiona «Añadir» en la esquina superior derecha.</p>
-
-<div class="mock">
-<div class="mock-title">Añadir a pantalla de inicio</div>
-
-<div style="display:flex;align-items:center;gap:12px;padding:12px">
-<img src="icono-180.png" alt="" style="width:52px;height:52px;border-radius:12px">
-<strong>Radio Alfa y Omega</strong>
+<h3>5. ¡Listo!</h3>
+<p>Abre la aplicación desde su icono en la pantalla de inicio.</p>
 </div>
 
-<div class="mock-button">Añadir</div>
-</div>
-</div>
-
-<div class="paso">
-<div class="numero">5</div>
-<h3>¡Aplicación instalada!</h3>
-<p>Busca el icono de Radio Alfa y Omega Nicaragua en la pantalla de inicio de tu iPhone.</p>
-
-<div class="mock" style="text-align:center">
-<div class="mock-title">Pantalla de inicio</div>
-
-<div style="display:inline-block;padding:12px">
-<img src="icono-180.png" alt="Icono de la aplicación" style="width:58px;height:58px;border-radius:14px">
-<strong style="display:block;margin-top:6px;font-size:11px">
-Alfa y Omega
-</strong>
-</div>
-</div>
-</div>
-
-<div class="nota">
-<strong>Importante:</strong> Después de instalar nuestra aplicación, ábrela desde su icono para acceder directamente a la radio.
-</div>
+<p class="nota">Los nombres de las opciones pueden variar según la versión de iOS.</p>
 
 </div>
+</details>
 </div>
 
-<!-- SEGUNDO: OPCIONES DE LA RADIO -->
+<!-- ACCESO DIRECTO A LA RADIO -->
 <div id="opciones-radio">
 
-<a class="btn azul" href="#radio">
-🔊 Escuchar en vivo
-</a>
+<a class="btn azul" href="#radio">🔊 Escuchar en vivo</a>
 
-<a class="btn azul" href="#tv">
-📺 Radio Alfa y Omega TV
-</a>
+<a class="btn azul" href="#tv">📺 Radio Alfa y Omega TV</a>
 
-<a class="btn" href="#programacion">
-📅 Programación
-</a>
+<a class="btn" href="#programacion">📅 Programación</a>
 
-<a class="btn" href="#redes">
-🌐 Redes sociales
-</a>
+<a class="btn" href="#redes">🌐 Redes sociales</a>
 
 </div>
-
 </section>
 
 <!-- RADIO EN VIVO -->
 <section id="radio" hidden>
+<button class="atras" onclick="location.hash=''">‹ Inicio</button>
 
-<button class="atras" onclick="location.hash=''">
-‹ Inicio
-</button>
+<img class="logo" src="logo.png" alt="Radio Alfa y Omega">
 
-<img class="logo" src="logo.png" alt="">
-
-<h2>
-Radio Alfa y Omega Nicaragua<br>
-<span class="oro">100.5 FM</span>
-</h2>
+<h2>Radio Alfa y Omega Nicaragua<br>
+<span class="oro">100.5 FM</span></h2>
 
 <span class="vivo" id="vivo" hidden>EN VIVO</span>
 
-<div>
-<button id="play">Reproducir</button>
-</div>
+<div><button id="play" type="button">Reproducir</button></div>
 
-<p id="estado" role="status">
-Toque Reproducir para escuchar.
-</p>
+<p id="estado" role="status">Toque Reproducir para escuchar.</p>
 
 <audio id="audio" preload="none"></audio>
-
 </section>
 
-<!-- TELEVISION -->
+<!-- TV -->
 <section id="tv" hidden>
-
-<button class="atras" onclick="location.hash=''">
-‹ Inicio
-</button>
+<button class="atras" onclick="location.hash=''">‹ Inicio</button>
 
 <h2>Radio Alfa y Omega TV</h2>
 
-<p id="sintv" hidden>
-La transmisión no está disponible sin internet.
-</p>
+<p id="sintv" hidden>Conéctese a internet para ver la transmisión.</p>
 
 <div id="marco">
-<iframe id="tvframe"
-title="Televisión en vivo"
+<iframe id="tvframe" title="Televisión en vivo"
 allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
 allowfullscreen></iframe>
-
-<button class="btn dorado" id="salir" hidden>
-Cerrar
-</button>
+<button class="btn dorado" id="salir" hidden>Cerrar</button>
 </div>
 
-<button class="btn azul" id="full">
-Pantalla completa
-</button>
-
+<button class="btn azul" id="full">Pantalla completa</button>
 <a class="btn" id="abrirtv" target="_blank" rel="noopener">
 ¿No se ve? Abrir la TV
 </a>
-
 </section>
 
-<!-- PROGRAMACION -->
+<!-- PROGRAMACIÓN -->
 <section id="programacion" hidden>
-
-<button class="atras" onclick="location.hash=''">
-‹ Inicio
-</button>
+<button class="atras" onclick="location.hash=''">‹ Inicio</button>
 
 <h2>Programación</h2>
 
@@ -555,48 +354,33 @@ Pantalla completa
 <p>Enlace con la Iglesia Voz de Dios</p>
 <p class="h">Viernes 7:30 p.m.<br>Domingos 1:00 p.m.</p>
 </article>
-
 </section>
 
-<!-- REDES SOCIALES -->
+<!-- REDES -->
 <section id="redes" hidden>
-
-<button class="atras" onclick="location.hash=''">
-‹ Inicio
-</button>
+<button class="atras" onclick="location.hash=''">‹ Inicio</button>
 
 <h2>Síganos en redes sociales</h2>
 
 <a class="btn" style="background:#1877f2"
 href="https://www.facebook.com/profile.php?id=100083520394856"
-target="_blank" rel="noopener">
-Facebook
-</a>
+target="_blank" rel="noopener">Facebook</a>
 
 <a class="btn" style="background:#c4001a"
 href="https://www.youtube.com/@radioalfayomeganicaragua"
-target="_blank" rel="noopener">
-YouTube
-</a>
+target="_blank" rel="noopener">YouTube</a>
 
 <a class="btn" style="background:#000"
 href="https://www.tiktok.com/@radioalfa_omega100.5fm"
-target="_blank" rel="noopener">
-TikTok
-</a>
+target="_blank" rel="noopener">TikTok</a>
 
 <a class="btn" style="background:#12753f"
 href="https://wa.me/50585221755"
-target="_blank" rel="noopener">
-WhatsApp
-</a>
+target="_blank" rel="noopener">WhatsApp</a>
 
 <a class="btn" style="background:#2864aa"
 href="https://www.alfayomeganicaragua.com"
-target="_blank" rel="noopener">
-Página web
-</a>
-
+target="_blank" rel="noopener">Página web</a>
 </section>
 
 <div class="pie">
@@ -611,46 +395,105 @@ Radio Alfa y Omega Nicaragua<br>
 <script>
 const $=id=>document.getElementById(id);
 const audio=$('audio');
-
 let quiero=false;
 let espera=null;
+let limite=null;
 let intentos=0;
-let limite;
+let eventoInstalacion=null;
 
 const estado=t=>$('estado').textContent=t;
 
-/* COMPARTIR APLICACIÓN */
+/* INSTALACIÓN */
+
+function estaInstalada(){
+return navigator.standalone===true ||
+window.matchMedia('(display-mode: standalone)').matches ||
+window.matchMedia('(display-mode: fullscreen)').matches ||
+window.matchMedia('(display-mode: minimal-ui)').matches;
+}
+
+function actualizarInstalacion(){
+$('zona-instalacion').hidden=estaInstalada();
+if(estaInstalada()){
+$('tutorial-ios').open=false;
+}
+}
+
+/* Ocultar instalación antes de mostrar la portada */
+actualizarInstalacion();
+
+window.addEventListener('pageshow',actualizarInstalacion);
+
+window.matchMedia('(display-mode: standalone)')
+.addEventListener('change',actualizarInstalacion);
+
+window.addEventListener('beforeinstallprompt',e=>{
+e.preventDefault();
+eventoInstalacion=e;
+});
+
+$('instalar').onclick=async()=>{
+if(estaInstalada()){
+actualizarInstalacion();
+return;
+}
+
+if(eventoInstalacion){
+const evento=eventoInstalacion;
+eventoInstalacion=null;
+
+try{
+await evento.prompt();
+await evento.userChoice;
+}catch(e){
+alert('Utiliza el menú del navegador para instalar la aplicación.');
+}
+return;
+}
+
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||
+(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+
+if(esIOS){
+$('tutorial-ios').open=true;
+$('tutorial-ios').scrollIntoView({behavior:'smooth',block:'start'});
+}else{
+alert('Abre el menú de tu navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio.');
+}
+};
+
+window.addEventListener('appinstalled',()=>{
+eventoInstalacion=null;
+$('zona-instalacion').hidden=true;
+});
+
+/* COMPARTIR */
 
 $('compartir').onclick=async()=>{
-const url=location.href.split('#')[0];
-
-const datos={
-title:'Radio Alfa y Omega Nicaragua',
-text:'Escucha Radio Alfa y Omega Nicaragua 100.5 FM.',
-url:url
-};
+const url=location.origin+location.pathname;
 
 if(navigator.share){
 try{
-await navigator.share(datos);
+await navigator.share({
+title:'Radio Alfa y Omega Nicaragua',
+text:'Escucha Radio Alfa y Omega Nicaragua 100.5 FM',
+url:url
+});
+return;
 }catch(e){
-if(e.name!=='AbortError')copiarEnlace(url);
+if(e.name==='AbortError')return;
 }
-}else{
-copiarEnlace(url);
+}
+
+try{
+await navigator.clipboard.writeText(url);
+alert('Enlace copiado.');
+}catch(e){
+prompt('Copia el enlace:',url);
 }
 };
 
-async function copiarEnlace(url){
-try{
-await navigator.clipboard.writeText(url);
-alert('¡Enlace copiado!');
-}catch(e){
-prompt('Copia este enlace para compartir:',url);
-}
-}
-
-/* REPRODUCTOR DE RADIO */
+/* REPRODUCTOR */
 
 function pintar(on){
 $('vivo').hidden=!on;
@@ -660,11 +503,13 @@ $('play').textContent=quiero?'Pausar':'Reproducir';
 function conectar(){
 clearTimeout(espera);
 espera=null;
-
 if(!quiero)return;
 
 estado('Conectando…');
 audio.src=CONFIG.audio;
+
+clearTimeout(limite);
+limite=setTimeout(reintentar,15000);
 
 audio.play().catch(e=>{
 if(e.name==='NotAllowedError'){
@@ -674,21 +519,14 @@ estado('Toque Reproducir para escuchar.');
 reintentar();
 }
 });
-
-clearTimeout(limite);
-limite=setTimeout(reintentar,15000);
 }
 
 function reintentar(){
 if(!quiero||espera)return;
-
 clearTimeout(limite);
 pintar(false);
-
 const s=Math.min(30,3*++intentos);
-
-estado('Sin conexión con la radio. Reintentando en '+s+' segundos…');
-
+estado('Sin conexión. Reintentando en '+s+' segundos…');
 espera=setTimeout(conectar,s*1000);
 }
 
@@ -696,14 +534,11 @@ function detener(){
 quiero=false;
 clearTimeout(espera);
 clearTimeout(limite);
-
 espera=null;
 intentos=0;
-
 audio.pause();
 audio.removeAttribute('src');
 audio.load();
-
 pintar(false);
 estado('En pausa');
 }
@@ -721,20 +556,16 @@ conectar();
 audio.onplaying=()=>{
 clearTimeout(limite);
 clearTimeout(espera);
-
 espera=null;
 intentos=0;
-
 pintar(true);
 estado('Está escuchando la radio');
 
-if('mediaSession'in navigator && 'MediaMetadata'in window){
+if('mediaSession'in navigator&&'MediaMetadata'in window){
 navigator.mediaSession.metadata=new MediaMetadata({
 title:'Radio Alfa y Omega Nicaragua',
 artist:'100.5 FM',
-artwork:[
-{src:'icono-512.png',sizes:'512x512',type:'image/png'}
-]
+artwork:[{src:'icono-512.png',sizes:'512x512',type:'image/png'}]
 });
 }
 };
@@ -767,34 +598,31 @@ conectar();
 /* NAVEGACIÓN */
 
 function ver(){
-const v=location.hash.slice(1)||'inicio';
-
 const secciones=['inicio','radio','tv','programacion','redes'];
-const actual=secciones.includes(v)?v:'inicio';
+const hash=location.hash.slice(1);
+const actual=secciones.includes(hash)?hash:'inicio';
 
-document.querySelectorAll('section').forEach(s=>{
-s.hidden=s.id!==actual;
+secciones.forEach(id=>{
+$(id).hidden=id!==actual;
 });
-
-const f=$('tvframe');
 
 if(actual==='tv'){
 detener();
 tv();
 }else{
-f.removeAttribute('src');
+$('tvframe').removeAttribute('src');
 $('marco').classList.remove('full');
 $('salir').hidden=true;
 }
+
+if(actual==='inicio')actualizarInstalacion();
 
 window.scrollTo(0,0);
 }
 
 function tv(){
-const on=navigator.onLine;
-$('sintv').hidden=on;
-
-if(on)$('tvframe').src=CONFIG.tv;
+$('sintv').hidden=navigator.onLine;
+if(navigator.onLine)$('tvframe').src=CONFIG.tv;
 }
 
 window.addEventListener('hashchange',ver);
@@ -811,93 +639,14 @@ $('salir').hidden=true;
 
 $('abrirtv').href=CONFIG.tv;
 
-/* SISTEMA DE INSTALACIÓN */
-
-let eventoInstalacion=null;
-
-function estaInstalada(){
-return navigator.standalone===true||
-window.matchMedia('(display-mode: standalone)').matches||
-window.matchMedia('(display-mode: fullscreen)').matches;
-}
-
-function ocultarInstalacion(){
-$('zona-instalacion').hidden=true;
-}
-
-function actualizarInstalacion(){
-if(estaInstalada()){
-ocultarInstalacion();
-}
-}
-
-actualizarInstalacion();
-
-window.addEventListener('beforeinstallprompt',e=>{
-e.preventDefault();
-eventoInstalacion=e;
-});
-
-$('instalar').onclick=async()=>{
-
-if(estaInstalada()){
-ocultarInstalacion();
-return;
-}
-
-if(eventoInstalacion){
-
-const evento=eventoInstalacion;
-eventoInstalacion=null;
-
-try{
-await evento.prompt();
-await evento.userChoice;
-}catch(e){
-alert('Utiliza el menú del navegador para instalar la aplicación.');
-}
-
-return;
-}
-
-const esIOS=
-/iphone|ipad|ipod/i.test(navigator.userAgent)||
-(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-
-if(esIOS){
-
-$('tutorial-ios').scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
-
-}else{
-
-alert(
-'Para instalar nuestra aplicación, abre el menú del navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio.'
-);
-
-}
-
-};
-
-window.addEventListener('appinstalled',()=>{
-eventoInstalacion=null;
-ocultarInstalacion();
-});
-
-window.addEventListener('pageshow',actualizarInstalacion);
-
 /* SERVICE WORKER */
 
 if('serviceWorker'in navigator){
 navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
-/* INICIAR APLICACIÓN */
-
 ver();
-
 </script>
+
 </body>
 </html>
