@@ -34,6 +34,7 @@ h2{font-size:23px}
 #guiaIphone{display:none;line-height:1.7}
 #guiaIphone ol{padding-left:24px}
 audio,video{width:100%;margin:12px 0}
+#fondoVideo{width:100%;height:100%;margin:0;display:block}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:black}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:100;display:flex;justify-content:space-around;background:#07152e85;border-top:1px solid #ffd36a55;padding:8px 2px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(4px)}
 nav button{width:auto;flex:1;background:transparent;border-radius:8px;padding:7px 2px;font-size:11px;color:#cbd8ee}
@@ -81,7 +82,7 @@ main.tv-activa footer{display:none}
 </style>
 </head>
 <body>
-<video id="fondoVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="./fondo-radio.mp4" type="video/mp4"></video>
+<video id="fondoVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="./fondo-radio.mp4.mp4.mp4" type="video/mp4"></video>
 <div class="capaFondo" aria-hidden="true"></div>
 <header><strong>App Radio Alfa y Omega</strong><button class="compartir" onclick="compartirApp()">↗ Compartir</button></header>
 <main>
@@ -93,7 +94,7 @@ main.tv-activa footer{display:none}
 <button class="enlace" onclick="abrirSeccion('tv')">📺 Alfa y Omega TV</button>
 <div class="tarjeta" id="zonaInstalacion">
 <button class="instalar" id="btnInstalar">⬇ Instalar aplicación</button>
-<button class="iphone" onclick="mostrarIphone()">Cómo instalar en iPhone</button>
+<button class="iphone" id="btnIphone" aria-expanded="false" aria-controls="guiaIphone" onclick="mostrarIphone()">Cómo instalar en iPhone</button>
 <div id="guiaIphone"><h2>Instalar en iPhone</h2><ol><li>Abre esta aplicación en Safari.</li><li>Pulsa el botón Compartir de Safari.</li><li>Selecciona Agregar a pantalla de inicio.</li><li>Presiona Agregar.</li></ol><p>¡Listo! La aplicación aparecerá en tu pantalla de inicio.</p></div>
 </div>
 </section>
@@ -105,7 +106,7 @@ main.tv-activa footer{display:none}
 <h3>Radio Alfa y Omega</h3>
 <div class="onda" aria-hidden="true"></div>
 <p id="saludo" aria-live="polite"></p>
-<button id="btnPlay" onclick="alternarRadio()">▶ ESCUCHAR EN VIVO</button>
+<button id="btnPlay" aria-pressed="false" onclick="alternarRadio()">▶ ESCUCHAR EN VIVO</button>
 <p id="estadoRadio" class="subtitulo" aria-live="polite">Presiona el botón para escuchar la radio.</p>
 </div>
 </section>
@@ -148,7 +149,7 @@ const fondoVideo=document.getElementById("fondoVideo");
 const enlaceRadio=(typeof CONFIG!=="undefined"&&CONFIG.audio)?CONFIG.audio:"https://stream.zeno.fm/gs8vd2epdfhvv";
 const hoyNicaragua=new Date(Date.now()-6*3600000).getUTCDay();
 document.querySelectorAll("#horarios details").forEach(d=>{d.open=Number(d.dataset.d)===hoyNicaragua;d.classList.toggle("hoy",d.open)});
-function activarFondo(){if(!matchMedia("(prefers-reduced-motion: reduce)").matches)fondoVideo.play().catch(()=>{})}
+function activarFondo(){if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)fondoVideo.play().catch(()=>{})}
 document.addEventListener("click",activarFondo,{once:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)fondoVideo.pause();else activarFondo()});
 function abrirSeccion(id,boton){
@@ -162,22 +163,24 @@ document.querySelector("main").classList.toggle("tv-activa",id==="tv");
 if(id==="tv"){detenerRadio();if(!tv.hasAttribute("src"))tv.src=tv.dataset.src}else tv.removeAttribute("src");
 window.scrollTo(0,0);
 }
+activarFondo();
 let esperaSaludo=null;
 function quitarSaludo(){clearTimeout(esperaSaludo);if(window.speechSynthesis)speechSynthesis.cancel();audio.muted=false;document.getElementById("saludo").textContent=""}
 function saludar(){document.getElementById("saludo").textContent="¡Gracias por escucharnos!";if(!window.speechSynthesis)return;speechSynthesis.cancel();const voz=new SpeechSynthesisUtterance("Gracias por escucharnos");voz.lang="es-US";const entrar=()=>{clearTimeout(esperaSaludo);audio.muted=false};voz.onend=entrar;voz.onerror=entrar;audio.muted=true;esperaSaludo=setTimeout(entrar,3000);try{speechSynthesis.speak(voz)}catch(e){entrar()}}
-function reproducirRadio(){estado.textContent="Conectando con la radio...";if(!audio.getAttribute("src"))audio.src=enlaceRadio;audio.play().catch(()=>{quitarSaludo();estado.textContent="No se pudo conectar. Intenta nuevamente."})}
-function detenerRadio(){quitarSaludo();audio.pause();audio.removeAttribute("src");audio.load();estado.textContent="Radio detenida."}
-function alternarRadio(){if(audio.paused){saludar();reproducirRadio()}else detenerRadio()}
-function pintarPlayer(){btnPlay.textContent=audio.paused?"▶ ESCUCHAR EN VIVO":"■ DETENER"}
+let intentoRadio=0;
+function reproducirRadio(){const intento=++intentoRadio;estado.textContent="Conectando con la radio...";if(!audio.getAttribute("src"))audio.src=enlaceRadio;audio.play().catch(()=>{if(intento!==intentoRadio)return;quitarSaludo();estado.textContent="No se pudo conectar. Intenta nuevamente."})}
+function detenerRadio(){intentoRadio++;quitarSaludo();audio.pause();audio.removeAttribute("src");audio.load();estado.textContent="Radio detenida."}
+function alternarRadio(){if(audio.paused){activarFondo();saludar();reproducirRadio()}else detenerRadio()}
+function pintarPlayer(){btnPlay.textContent=audio.paused?"▶ ESCUCHAR EN VIVO":"■ DETENER";btnPlay.setAttribute("aria-pressed",String(!audio.paused))}
 audio.addEventListener("playing",()=>{estado.textContent="🔴 Radio en vivo";estado.classList.add("en-vivo");player.classList.add("sonando")});
 audio.addEventListener("waiting",()=>{estado.textContent="Cargando transmisión...";estado.classList.remove("en-vivo");player.classList.remove("sonando")});
-audio.addEventListener("error",()=>{estado.textContent="Error de conexión con la radio.";estado.classList.remove("en-vivo");player.classList.remove("sonando")});
+audio.addEventListener("error",()=>{quitarSaludo();estado.textContent="Error de conexión con la radio.";estado.classList.remove("en-vivo");player.classList.remove("sonando")});
 audio.addEventListener("play",pintarPlayer);
 ["pause","emptied"].forEach(ev=>audio.addEventListener(ev,()=>{pintarPlayer();estado.classList.remove("en-vivo");player.classList.remove("sonando")}));
 const onda=document.querySelector(".onda");
 for(let k=0;k<31;k++){const i=document.createElement("i");i.style.height=Math.round(35+65*Math.sin(Math.PI*(k+1)/32))+"%";i.style.animationDelay=-(k*7%11)/10+"s";i.style.animationDuration=(.4+(k*3%7)/10)+"s";onda.appendChild(i)}
 async function compartirApp(){const datos={title:"Radio Alfa y Omega Nicaragua",text:"Escucha Radio Alfa y Omega Nicaragua 100.5 FM.",url:location.href};try{if(navigator.share)await navigator.share(datos);else{await navigator.clipboard.writeText(location.href);alert("Enlace copiado.")}}catch(error){if(error.name!=="AbortError")prompt("Copia el enlace de la aplicación:",location.href)}}
-function mostrarIphone(){const guia=document.getElementById("guiaIphone");guia.style.display=guia.style.display==="block"?"none":"block"}
+function mostrarIphone(){const guia=document.getElementById("guiaIphone");const abierto=guia.style.display==="block";guia.style.display=abierto?"none":"block";document.getElementById("btnIphone").setAttribute("aria-expanded",String(!abierto))}
 let eventoInstalacion=null;const btnInstalar=document.getElementById("btnInstalar");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();eventoInstalacion=e});
 btnInstalar.addEventListener("click",async()=>{if(eventoInstalacion){eventoInstalacion.prompt();await eventoInstalacion.userChoice;eventoInstalacion=null}else alert("Para instalar la aplicación, abre el menú de tu navegador y selecciona Instalar aplicación o Agregar a pantalla de inicio.")});
