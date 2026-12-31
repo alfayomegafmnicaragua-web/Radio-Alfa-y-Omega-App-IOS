@@ -238,6 +238,17 @@ main.tv-activa footer{display:none}
 #horarios li{padding:12px 0;border-top:1px solid #35507a}
 #horarios time{display:block;color:#ffd36b;font-weight:700}
 #horarios small{display:block;color:#b9c0cf}
+#player{margin:12px 0;padding:18px 14px;border-radius:26px;background:linear-gradient(160deg,#07152e,#102c55,#07152e);border:2px solid #d5ad50;box-shadow:0 0 18px #d5ad5066;text-align:center}
+.circulo{width:170px;height:170px;margin:12px auto;border-radius:50%;border:4px solid #ffd36a;background:#17447d;box-shadow:0 0 30px #ffd36a88;color:#ffd36a;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.circulo b{font-size:48px}
+.circulo span{font-size:28px;font-weight:bold}
+#player h3{color:#ffd36a;font-size:22px;margin:12px 0}
+.onda{display:flex;align-items:center;justify-content:center;gap:4px;height:65px;margin:10px 0}
+.onda i{flex:1;max-width:5px;border-radius:4px;background:linear-gradient(#d89d28,#ffdb78,#d89d28);transform:scaleY(.1);animation:onda .6s ease-in-out infinite alternate paused}
+#player.sonando .onda i{animation-play-state:running}
+@keyframes onda{to{transform:scaleY(1)}}
+#saludo{min-height:24px;margin:8px 0;font-size:19px;font-weight:bold;color:#ffdb78}
+#btnPlay{border-radius:40px;padding:17px;font-size:18px;color:#07152e;background:linear-gradient(135deg,#ffdb78,#d89d28)}
 </style>
 </head>
 
@@ -312,30 +323,14 @@ main.tv-activa footer{display:none}
 
     <h2>🔴 Radio en vivo</h2>
 
-    <div class="tarjeta">
-
-        <img src="logo.png"
-             alt="Radio Alfa y Omega Nicaragua"
-             style="display:block;width:100%;max-width:260px;margin:auto;">
-
-        <p class="subtitulo">
-            Radio Alfa y Omega Nicaragua · 100.5 FM
-        </p>
-
-        <audio id="reproductor" controls preload="none"></audio>
-
-        <button class="principal" onclick="reproducirRadio()">
-            ▶ Reproducir radio
-        </button>
-
-        <button onclick="detenerRadio()">
-            ■ Detener
-        </button>
-
-        <p id="estadoRadio" class="subtitulo">
-            Presiona reproducir para escuchar la radio.
-        </p>
-
+    <div id="player">
+        <audio id="reproductor" preload="none"></audio>
+        <div class="circulo"><b>100.5</b><span>FM</span></div>
+        <h3>Radio Alfa y Omega</h3>
+        <div class="onda" aria-hidden="true"></div>
+        <p id="saludo" aria-live="polite"></p>
+        <button id="btnPlay" onclick="alternarRadio()">▶ ESCUCHAR EN VIVO</button>
+        <p id="estadoRadio" class="subtitulo">Presiona el botón para escuchar la radio.</p>
     </div>
 
 </section>
@@ -498,6 +493,8 @@ function reproducirRadio(){
 
 function detenerRadio(){
 
+    quitarSaludo();
+
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
@@ -516,6 +513,57 @@ audio.addEventListener("waiting",()=>{
 audio.addEventListener("error",()=>{
     estado.textContent=
         "Error de conexión con la radio.";
+});
+
+const onda=document.querySelector(".onda");
+for(let k=0;k<31;k++){
+    const i=document.createElement("i");
+    i.style.height=Math.round(35+65*Math.sin(Math.PI*(k+1)/32))+"%";
+    i.style.animationDelay=-(k*7%11)/10+"s";
+    i.style.animationDuration=(.4+(k*3%7)/10)+"s";
+    onda.appendChild(i);
+}
+
+let esperaSaludo=null;
+
+function quitarSaludo(){
+    clearTimeout(esperaSaludo);
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    audio.muted=false;
+    document.getElementById("saludo").textContent="";
+}
+
+/* La radio carga en silencio mientras suena el saludo */
+function saludar(){
+    document.getElementById("saludo").textContent="¡Gracias por escucharnos!";
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const voz=new SpeechSynthesisUtterance("Gracias por escucharnos");
+    voz.lang="es-US";
+    const entrar=()=>{ clearTimeout(esperaSaludo); audio.muted=false; };
+    voz.onend=entrar;
+    voz.onerror=entrar;
+    audio.muted=true;
+    esperaSaludo=setTimeout(entrar,3000);
+    speechSynthesis.speak(voz);
+}
+
+function alternarRadio(){
+    if(audio.paused){ saludar(); reproducirRadio(); } else { detenerRadio(); }
+}
+
+function pintarPlayer(){
+    document.getElementById("btnPlay").textContent=
+        audio.paused ? "▶ ESCUCHAR EN VIVO" : "■ DETENER";
+}
+
+audio.addEventListener("play",pintarPlayer);
+["pause","emptied","waiting","error"].forEach(ev=>audio.addEventListener(ev,()=>{
+    pintarPlayer();
+    document.getElementById("player").classList.remove("sonando");
+}));
+audio.addEventListener("playing",()=>{
+    document.getElementById("player").classList.add("sonando");
 });
 
 async function compartirApp(){
