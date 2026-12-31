@@ -1,2 +1,2 @@
-# Radio-Alfa-y-Omega-App-IOS
-La app oficial de Radio Alfa y Omega para IOS
+# Radio-Alfa-y-Omega-App-
+La app oficial de Radio Alfa y Omega para Todos los dispositivos
